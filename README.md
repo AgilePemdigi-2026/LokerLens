@@ -10,11 +10,11 @@ Sistem web untuk membantu instansi pemerintah mendeteksi dan menindaklanjuti low
 
 ## Overview
 
-Penipuan berkedok lowongan kerja marak di Indonesia. Pemerintah sudah membuka saluran pengaduan, tetapi setiap laporan masih harus diperiksa petugas satu per satu, padahal sebagian besar laporan tidak benar-benar berbahaya.
+LokerLens adalah aplikasi web untuk mendeteksi lowongan kerja yang mencurigakan. Aplikasi ini menggabungkan sistem pengaduan masyarakat dengan model *machine learning* yang menilai teks lowongan, lalu meneruskan hasilnya kepada petugas instansi pemerintah untuk ditindaklanjuti.
 
-LokerLens membantu menyaring laporan tersebut. Masyarakat cukup menempelkan teks lowongan, lalu model *machine learning* langsung memberi **skor kecurigaan 0–100%** beserta **kata pemicu**, yaitu kata-kata yang membuat lowongan terlihat mencurigakan. Hanya lowongan dengan skor ≥70% yang diteruskan ke petugas Analis untuk ditinjau. Laporan yang terbukti mencurigakan diputuskan oleh Kepala Bidang, hingga penerbitan Surat Teguran atau Laporan Polisi.
+Tujuan LokerLens adalah membantu petugas menyaring laporan lowongan kerja, sehingga mereka tidak perlu memeriksa setiap laporan satu per satu dan bisa fokus pada laporan yang paling berisiko.
 
-Skor dari model bersifat rekomendasi. Keputusan akhir tetap berada di tangan petugas.
+Masyarakat cukup menempelkan teks lowongan, lalu LokerLens langsung memberi **skor kecurigaan 0–100%** beserta **kata pemicu**, yaitu kata-kata yang membuat lowongan terlihat mencurigakan. Lowongan dengan skor ≥70% diteruskan ke Analis untuk ditinjau, lalu Kepala Bidang memutuskan tindak lanjutnya, hingga penerbitan Surat Teguran atau Laporan Polisi. Skor dari model bersifat rekomendasi, dan keputusan akhir tetap berada di tangan petugas.
 
 ## Fitur Utama
 
@@ -58,7 +58,11 @@ git clone https://github.com/AgilePemdigi-2026/LokerLens.git
 cd LokerLens
 ```
 
-### Cara 1 – Docker (paling mudah)
+LokerLens bisa dijalankan dengan dua cara. Pilih salah satu saja:
+- **Cara 1 – Docker**: web, API ML, dan database dijalankan sekaligus di dalam container. Cocok jika laptop sudah memiliki Docker Desktop, karena tidak perlu memasang PHP, MySQL, dan Python satu per satu.
+- **Cara 2 – Manual**: setiap bagian dipasang dan dijalankan langsung di laptop. Cocok jika sudah terbiasa memakai Laragon/XAMPP atau ingin mengubah kode.
+
+### Cara 1 – Docker
 
 1. Nyalakan Docker Desktop, lalu salin pengaturan contoh (dari root repo):
    ```bash

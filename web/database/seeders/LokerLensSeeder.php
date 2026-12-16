@@ -45,7 +45,7 @@ class LokerLensSeeder extends Seeder
 
         // ─── Pengguna ─────────────────────────────────────────────────────
         $masyarakat = User::create([
-            'name'     => 'Adela Ulin Nadhroh',
+            'name'     => 'Siti Rahma',
             'email'    => self::AKUN_DEMO['Masyarakat'],
             'password' => Hash::make('password123'), // Jangan gunakan password demo di produksi
             'role'     => 'Masyarakat',

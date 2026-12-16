@@ -87,7 +87,7 @@
                             Nama Lengkap <span class="text-risk-high">*</span>
                         </label>
                         <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name"
-                            placeholder="Contoh: Adela Ulin Nadhroh"
+                            placeholder="Contoh: Siti Rahma"
                             class="w-full px-3.5 py-2 rounded-lg border text-sm text-navy-900 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-600 transition {{ $errors->has('name') ? 'border-risk-high' : 'border-gray-300' }}" />
                         @error('name')
                             <p class="text-xs text-risk-high mt-1">{{ $message }}</p>

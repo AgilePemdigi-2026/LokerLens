@@ -20,7 +20,7 @@ class FeatureContext extends MinkContext
 
     /** Akun demo dari database/seeders/LokerLensSeeder.php (AKUN_DEMO). */
     private const AKUN = [
-        'Masyarakat'    => 'adelulinn@gmail.com',
+        'Masyarakat'    => 'masyarakat@lokerlens.test',
         'Analis'        => 'budi.analis@lokerlens.go.id',
         'Kepala Bidang' => 'rizky.kb@lokerlens.go.id',
         // Masyarakat tanpa pengaduan (seeder), untuk tampilan kosong

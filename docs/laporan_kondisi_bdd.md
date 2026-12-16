@@ -121,7 +121,7 @@ Ada, di `database/seeders/LokerLensSeeder.php` (dipanggil `DatabaseSeeder`). Sem
 
 | Peran | Email |
 |---|---|
-| Masyarakat | `adelulinn@gmail.com` |
+| Masyarakat | `masyarakat@lokerlens.test` |
 | Analis | `budi.analis@lokerlens.go.id` |
 | Kepala Bidang | `rizky.kb@lokerlens.go.id` |
 
@@ -298,7 +298,7 @@ Penomoran mengikuti bagian 1, misalnya B.6-1 = Table B.6 skenario ke-1. Langkah 
 
 | ID | Fitur | Aktor | Judul skenario | Given → When → Then |
 |---|---|---|---|---|
-| B.6-1 | Lupa Password | Tamu | Meminta tautan reset dengan email yang terdaftar | Di `/forgot-password` → isi `email` "adelulinn@gmail.com", tekan "Kirim Tautan Reset Kata Sandi" → tampil "Periksa email Anda" |
+| B.6-1 | Lupa Password | Tamu | Meminta tautan reset dengan email yang terdaftar | Di `/forgot-password` → isi `email` "masyarakat@lokerlens.test", tekan "Kirim Tautan Reset Kata Sandi" → tampil "Periksa email Anda" |
 | B.6-2 | Lupa Password | Tamu | Email yang tidak terdaftar tetap mendapat pesan yang sama | Di `/forgot-password` → isi email yang tidak terdaftar, tekan "Kirim Tautan Reset Kata Sandi" → tampil "Periksa email Anda" (pesan netral, tidak membocorkan email terdaftar) |
 | B.6-3 | Lupa Password | Tamu | Gagal meminta tautan karena email kosong | Di `/forgot-password` → tekan "Kirim Tautan Reset Kata Sandi" → tampil "Email wajib diisi." dan tidak tampil "Periksa email Anda" |
 | B.6-4 | Lupa Password | Tamu | Mengatur kata sandi baru dengan tautan yang sah | Tautan reset sah untuk akun Masyarakat → isi `email`, `password`, `password_confirmation`, tekan "Simpan Kata Sandi Baru" → tampil "Kata sandi berhasil diubah"; login dengan sandi baru → berada di `/beranda` |

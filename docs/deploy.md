@@ -94,7 +94,7 @@ Akun demo (kata sandi semuanya `password123`):
 
 | Peran | Email |
 |---|---|
-| Masyarakat | `adelulinn@gmail.com` |
+| Masyarakat | `masyarakat@lokerlens.test` |
 | Analis | `budi.analis@lokerlens.go.id` |
 | Kepala Bidang | `rizky.kb@lokerlens.go.id` |
 

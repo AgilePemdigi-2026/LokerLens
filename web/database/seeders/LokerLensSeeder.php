@@ -30,7 +30,7 @@ class LokerLensSeeder extends Seeder
 {
     /** Email akun demo per peran (dipakai juga oleh halaman /dev). */
     public const AKUN_DEMO = [
-        'Masyarakat'    => 'adelulinn@gmail.com',
+        'Masyarakat'    => 'masyarakat@lokerlens.test',
         'Analis'        => 'budi.analis@lokerlens.go.id',
         'Kepala Bidang' => 'rizky.kb@lokerlens.go.id',
     ];

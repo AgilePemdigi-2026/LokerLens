@@ -10,9 +10,11 @@ Sistem web untuk membantu instansi pemerintah mendeteksi dan menindaklanjuti low
 
 ## Overview
 
-Laporan lowongan kerja palsu terus berdatangan, dan petugas harus memeriksanya satu per satu. Cara ini lambat dan menyita waktu.
+Penipuan berkedok lowongan kerja marak di Indonesia. Pemerintah sudah membuka saluran pengaduan, tetapi setiap laporan masih harus diperiksa petugas satu per satu, padahal sebagian besar laporan tidak benar-benar berbahaya.
 
-LokerLens memberi setiap lowongan **skor kecurigaan 0–100%** beserta **kata pemicu** (kata yang membuat lowongan dianggap mencurigakan). Hanya lowongan dengan skor **≥70%** (ambang bawaan) yang masuk antrean petugas, sehingga petugas fokus pada kasus yang paling berisiko. Skor dari model hanyalah **rekomendasi**; keputusan akhir tetap di tangan manusia.
+LokerLens membantu menyaring laporan tersebut. Masyarakat cukup menempelkan teks lowongan, lalu model *machine learning* langsung memberi **skor kecurigaan 0–100%** beserta **kata pemicu**, yaitu kata-kata yang membuat lowongan terlihat mencurigakan. Hanya lowongan dengan skor ≥70% yang diteruskan ke petugas Analis untuk ditinjau. Laporan yang terbukti mencurigakan diputuskan oleh Kepala Bidang, hingga penerbitan Surat Teguran atau Laporan Polisi.
+
+Skor dari model bersifat rekomendasi. Keputusan akhir tetap berada di tangan petugas.
 
 ## Fitur Utama
 
@@ -110,7 +112,7 @@ Buka **http://localhost:8000**. `web/.env` sudah berisi `ML_API_URL=http://local
 
 | Peran | Email | Kata sandi |
 |---|---|---|
-| Masyarakat | `adelulinn@gmail.com` | `password123` |
+| Masyarakat | `masyarakat@lokerlens.test` | `password123` |
 | Analis | `budi.analis@lokerlens.go.id` | `password123` |
 | Kepala Bidang | `rizky.kb@lokerlens.go.id` | `password123` |
 

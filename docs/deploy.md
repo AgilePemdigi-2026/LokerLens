@@ -3,7 +3,7 @@
 Panduan ini untuk pemula. Ada dua bagian:
 
 1. **Mencoba di laptop** dengan Docker Desktop.
-2. **Deploy ke server** Coolify (ringkasan, detailnya ada di [README.md bagian "Deploy ke Server"](../README.md#deploy-ke-server-coolify--docker)).
+2. **Deploy ke server** dengan Coolify.
 
 Dengan Docker, kita tidak perlu memasang PHP, Composer, Node, Python, atau MySQL satu per satu. Semuanya berjalan di dalam **container** (semacam komputer kecil yang terpisah).
 
@@ -42,6 +42,10 @@ LokerLens memakai 3 container:
      cd web
      php artisan key:generate --show
      cd ..
+     ```
+     Kalau PHP belum terpasang, buat lewat Docker:
+     ```bash
+     docker run --rm php:8.4-cli php -r "echo 'base64:'.base64_encode(random_bytes(32)).PHP_EOL;"
      ```
    - `DB_PASSWORD` dan `DB_ROOT_PASSWORD`: kata sandi bebas, misalnya `lokal123` dan `rootlokal123`.
 
@@ -135,27 +139,48 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml down -v
 
 Container memakai salinan kode saat build, bukan folder laptop secara langsung. Setelah mengubah kode, jalankan lagi perintah `up --build` supaya image dibuat ulang.
 
-Untuk mengembangkan fitur sehari-hari, tetap lebih praktis memakai Laragon + `php artisan serve` seperti di README. Docker dipakai untuk mencoba kondisi yang mirip server.
+Untuk mengembangkan fitur sehari-hari, tetap lebih praktis memakai Laragon + `php artisan serve` (lihat [README.md bagian "Cara 2 – Manual"](../README.md#cara-2--manual)). Docker dipakai untuk mencoba kondisi yang mirip server.
 
 ---
 
-## 2. Deploy ke Coolify (ringkasan)
+## 2. Deploy ke Server (Coolify + Docker)
 
-Langkah lengkap ada di [README.md bagian "Deploy ke Server (Coolify + Docker)"](../README.md#deploy-ke-server-coolify--docker). Ringkasnya:
+### Berkas deploy
 
-1. Di Coolify: **New Resource** → pilih repo GitHub → build pack **Docker Compose**, file `docker-compose.yml` di root.
+| Berkas | Isi |
+|---|---|
+| `docker-compose.yml` | Tiga service: `web` (Laravel + Apache), `ml` (API ML), `db` (MySQL 8.4) dalam satu jaringan internal |
+| `web/Dockerfile` | Image web: paket PHP tanpa paket pengembangan, build tampilan (Vite), PHP 8.4 + Apache |
+| `web/docker/entrypoint.sh` | Dijalankan setiap container web mulai: buat folder `storage/`, `storage:link`, `migrate --force` (dicoba ulang sampai database siap), `optimize` |
+| `ml/Dockerfile` | Image API ML: hanya paket di `ml/requirements-api.txt`, uvicorn mendengar di `0.0.0.0:8001` |
+| `web/.env.production.example` | Contoh environment server |
+
+### Langkah di Coolify (sekali saja)
+
+1. **New Resource** → pilih repo GitHub → build pack **Docker Compose**, file `docker-compose.yml` di root.
    - Coolify hanya membaca `docker-compose.yml`. File `docker-compose.local.yml` **tidak** dipakai di server.
    - MySQL sudah termasuk di `docker-compose.yml` (service `db`), jadi **tidak perlu** menambah database terpisah di Coolify.
-2. Isi **Environment Variables** (contoh di `web/.env.production.example`):
-   - `APP_KEY`: buat dengan `php artisan key:generate --show`. **Jangan** pakai `APP_KEY` yang sama dengan laptop.
+2. Isi **Environment Variables** (contoh nilai di `web/.env.production.example`):
+   - `APP_KEY`: buat di laptop dengan `php artisan key:generate --show` (dari `web/`), salin hasilnya. **Jangan** pakai `APP_KEY` yang sama dengan laptop.
    - `APP_URL`: alamat https, misalnya `https://lokerlens.contoh.go.id`.
-   - `DB_PASSWORD` dan `DB_ROOT_PASSWORD`: kata sandi kuat.
-   - Opsional: pengaturan `MAIL_*` untuk email Lupa Password.
-3. Atur **domain hanya untuk service `web`** (port 80). Jangan beri domain atau port untuk `ml` dan `db`.
-4. Klik **Deploy**. Migrasi database berjalan otomatis.
-5. Buat akun petugas lewat menu **Terminal** container `web` di Coolify: `php artisan lokerlens:buat-petugas`.
+   - `DB_PASSWORD` dan `DB_ROOT_PASSWORD`: kata sandi kuat (bebas, tidak perlu dibuat dulu di MySQL).
+   - Opsional: `MAIL_MAILER=smtp` beserta `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`. Kalau SMTP belum ada, biarkan kosong: email Lupa Password tidak terkirim (hanya tercatat di log), aplikasi lain tetap jalan.
+3. Atur **domain hanya untuk service `web`** (port 80). Service `ml` dan `db` **jangan** diberi domain atau port: keduanya hanya dihubungi lewat jaringan internal (`http://ml:8001`, host `db`). API ML tidak punya login, jadi tidak boleh terbuka ke internet.
+4. Klik **Deploy**. Saat container web mulai, migrasi database berjalan otomatis.
+5. Buat akun petugas lewat menu **Terminal** container `web` di Coolify:
+   ```bash
+   php artisan lokerlens:buat-petugas
+   ```
+   Pilih peran (Analis/Kepala Bidang), lalu ketik nama, email, dan kata sandi (tidak tampil di layar). Akun Masyarakat dibuat sendiri lewat halaman Daftar.
 
-**Jangan** menjalankan `DemoSeeder` di server produksi. Seeder itu memang menolak berjalan jika `APP_ENV=production`.
+### Hal penting
+
+- **Jangan jalankan data demo di server.** `DatabaseSeeder` tidak membuat akun apa pun, dan `DemoSeeder`/`LokerLensSeeder` menolak berjalan jika `APP_ENV=production`. Untuk UAT dengan data contoh, pakai server terpisah dengan `APP_ENV=staging`, lalu `php artisan db:seed --class=DemoSeeder`.
+- **Volume:** `web-storage` (folder `storage/`: berkas bukti, log) dan `db-data` (isi database) tetap ada saat deploy ulang. Jangan dihapus.
+- **Berkas bukti** disimpan di `storage/app/private` dan hanya bisa dibuka Kepala Bidang lewat tombol "Lihat Bukti" (route `/bukti/{id}`), tidak lewat alamat publik.
+- **https:** `TRUSTED_PROXIES=*` membuat Laravel memercayai header dari proxy Coolify, dan `APP_URL` https membuat semua link dan form memakai https.
+- **Kebutuhan RAM (perkiraan):** web ±256 MB, API ML ±150–300 MB, MySQL ±400 MB. Server 2 GB cukup. Hasil ukur sebenarnya di laptop ada di bagian akhir dokumen ini.
+- **Cek kesehatan:** web `GET /up`, API ML `GET /health` (sudah dipakai `HEALTHCHECK` di kedua Dockerfile).
 
 ---
 

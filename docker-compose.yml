@@ -1,4 +1,4 @@
-# LokerLens untuk server (Coolify, build pack "Docker Compose"). Panduan: README.md bagian "Deploy".
+# LokerLens untuk server (Coolify, build pack "Docker Compose"). Panduan: docs/deploy.md.
 #
 # Tiga service di satu jaringan internal:
 #   web : Laravel + Apache. Domain https diatur di Coolify untuk service ini (port 80).

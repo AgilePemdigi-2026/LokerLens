@@ -3,7 +3,7 @@
 #
 # Saat container mulai, docker/entrypoint.sh menjalankan migrate --force, storage:link,
 # dan cache konfigurasi. Folder storage/ (termasuk berkas bukti) harus dipasang sebagai
-# volume supaya tidak hilang saat deploy ulang. Panduan lengkap: README.md bagian "Deploy".
+# volume supaya tidak hilang saat deploy ulang. Panduan lengkap: docs/deploy.md.
 
 # ─── Tahap 1: paket PHP (tanpa paket pengembangan) ────────────────────────────
 FROM composer:2 AS vendor

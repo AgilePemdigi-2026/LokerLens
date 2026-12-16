@@ -111,7 +111,7 @@ class FeatureContext extends MinkContext
         $info = json_decode($versi, true) ?? [];
         if (str_contains(($info['Browser'] ?? '') . ' ' . ($info['User-Agent'] ?? ''), 'Headless')) {
             throw new RuntimeException("Chrome di port 9222 berjalan headless (tanpa jendela), jadi tidak bisa ditonton.\n"
-                . 'Tutup Chrome itu, lalu buka lagi tanpa --headless (lihat README, bagian "Mode demo").');
+                . 'Tutup Chrome itu, lalu buka lagi tanpa --headless (lihat docs/testing.md, bagian "Mode demo").');
         }
 
         self::$chromeTerlihatDicek = true;

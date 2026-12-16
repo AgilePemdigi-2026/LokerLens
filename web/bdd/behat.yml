@@ -1,4 +1,4 @@
-# Konfigurasi Behat LokerLens. Cara menjalankan ada di README.md (bagian "Menjalankan Test BDD").
+# Konfigurasi Behat LokerLens. Cara menjalankan ada di docs/testing.md.
 default:
   suites:
     default:
@@ -48,7 +48,7 @@ default:
             socket_timeout: 15
 
 # ─── Profil "demo": menonton skenario berjalan ─────────────────────────────
-# Jalankan dengan: composer test-bdd-demo (dari web/bdd/). Cara lengkap ada di README.md.
+# Jalankan dengan: composer test-bdd-demo (dari web/bdd/). Cara lengkap ada di docs/testing.md (bagian "Mode demo").
 # Bedanya dengan profil default:
 #   - SEMUA skenario (bukan hanya @javascript) berjalan di Chrome port 9222.
 #     Chrome harus dibuka TANPA --headless supaya jendelanya terlihat.

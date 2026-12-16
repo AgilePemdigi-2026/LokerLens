@@ -30,7 +30,7 @@ class LokerLensSeeder extends Seeder
 {
     /** Email akun demo per peran (dipakai juga oleh halaman /dev). */
     public const AKUN_DEMO = [
-        'Masyarakat'    => 'adelulinn@gmail.com',
+        'Masyarakat'    => 'masyarakat@lokerlens.test',
         'Analis'        => 'budi.analis@lokerlens.go.id',
         'Kepala Bidang' => 'rizky.kb@lokerlens.go.id',
     ];
@@ -45,7 +45,7 @@ class LokerLensSeeder extends Seeder
 
         // ─── Pengguna ─────────────────────────────────────────────────────
         $masyarakat = User::create([
-            'name'     => 'Adela Ulin Nadhroh',
+            'name'     => 'Siti Rahma',
             'email'    => self::AKUN_DEMO['Masyarakat'],
             'password' => Hash::make('password123'), // Jangan gunakan password demo di produksi
             'role'     => 'Masyarakat',
